@@ -1,7 +1,7 @@
 // @ts-check
 // Archivo compartido: cambios solo por PR pequeño revisado por A.
 import { defineConfig } from 'astro/config';
-
+import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import node from '@astrojs/node';
 
@@ -12,10 +12,10 @@ export default defineConfig({
 
   // Modo middleware: server.mjs monta el SSR en Express con compresión y
   // caché de archivos estáticos (ver ese archivo).
-  adapter: node({
-    mode: 'middleware'
-  }),
-
+ adapter: vercel(),
+image: {
+    domains: ["upload.wikimedia.org"],
+  },
   // Dominios en los que se confía al armar la URL de cada petición. Sin esto,
   // detrás del proxy de Render Astro cree estar en http://localhost y rechaza
   // los formularios POST (login, registro, admin) con "Cross-site POST form
