@@ -25,7 +25,7 @@ interface Props {
 }
 
 const DESCRIPCION =
-  "VinyLink: tienda en línea de discos de vinilo, audífonos e instrumentos musicales. Paga con tarjeta, OXXO, SPEI o PayPal y pregúntale a Vinny, nuestro asistente con IA.";
+  "VinyLink: Ecommerce de discos, intrumentos y mas objetos de musica, has tu pedido ya";
 const { title, description = DESCRIPCION } = Astro.props;
 // El asistente es para clientes: no aparece en el panel admin.
 const conAsistente = !Astro.url.pathname.startsWith("/admin");
@@ -38,12 +38,12 @@ const conAsistente = !Astro.url.pathname.startsWith("/admin");
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title ? `${title} · VinyLink` : "VinyLink — Tienda de discos"}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#242321" />
+    <meta name="theme-color" content="#1d3025" />
     <link rel="preload" href={dmSans} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={dmSerif} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={dmSerif} as="font" type="font/woff2" crossorigin /> 
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/icons/i-apple.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="VinyLink" />
   </head>
   <body>
@@ -58,14 +58,12 @@ const conAsistente = !Astro.url.pathname.startsWith("/admin");
       <Footer />
     </div>
     {conAsistente && <AsistenteChat client:idle />}
-    <script>
-      if ("serviceWorker" in navigator) {
-        addEventListener("load", () => {
-          navigator.serviceWorker.register("/sw.js").catch(() => {
-            // Sin service worker la tienda funciona igual, solo sin modo sin conexión.
-          });
-        });
-      }
-    </script>
+   <script is:inline>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(console.error);
+    });
+  }
+</script>
   </body>
 </html>

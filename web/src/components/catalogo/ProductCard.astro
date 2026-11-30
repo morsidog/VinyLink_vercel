@@ -39,7 +39,7 @@ const datos = JSON.stringify({
 >
   {numero && <span class="card__numero">{numero}</span>}
   <img
-    src={imagen(producto.imagen, 300)}
+    src={imagen(producto.imagen, {ancho:300})}
     srcset={srcsetDe(producto.imagen, [200, 300, 400, 600])}
     sizes="(max-width: 480px) 45vw, 220px"
     alt={producto.nombre}

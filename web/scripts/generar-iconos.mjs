@@ -12,7 +12,7 @@ import { readFile, mkdir } from "node:fs/promises";
 
 const CREMA = "#f3ebdd";
 const disco = await readFile(new URL("../public/favicon.svg", import.meta.url));
-const salida = new URL("../public/iconos/", import.meta.url);
+const salida = new URL("../public/icons/", import.meta.url);
 await mkdir(salida, { recursive: true });
 
 async function conFondo(tamano, escala, nombre) {
@@ -28,10 +28,10 @@ for (const tamano of [192, 512]) {
   await sharp(disco, { density: 512 })
     .resize(tamano, tamano)
     .png({ compressionLevel: 9 })
-    .toFile(new URL(`icono-${tamano}.png`, salida).pathname.replace(/^\/([A-Z]:)/, "$1"));
+    .toFile(new URL(`i-${tamano}.png`, salida).pathname.replace(/^\/([A-Z]:)/, "$1"));
 }
-await conFondo(512, 0.72, "icono-maskable-512.png");
-await conFondo(180, 0.86, "apple-touch-icon.png");
+await conFondo(512, 0.72, "i-maskable.png");
+await conFondo(180, 0.86, "i-apple.png");
 // ---- App Android (Trusted Web Activity) ----
 const res = new URL("../../android/app/src/main/res/", import.meta.url);
 const ruta = (url) => url.pathname.replace(/^\/([A-Z]:)/, "$1");
@@ -52,4 +52,4 @@ for (const [densidad, factor] of Object.entries(DENSIDADES)) {
   await pngAndroid(`mipmap-${densidad}`, "ic_launcher_foreground.png", 108 * factor, 0.58, TRANSPARENTE);
 }
 await pngAndroid("drawable", "splash.png", 384, 1, TRANSPARENTE);
-console.log("Íconos generados en public/iconos/ y en android/app/src/main/res/");
+console.log("Íconos generados en public/icons/ y en android/app/src/main/res/");

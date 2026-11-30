@@ -2,9 +2,8 @@
 // El backend arma el CSV (adminExportar) y revisa el permiso; aquí solo se
 // entrega como archivo. El middleware ya dejó pasar solo al personal.
 import type { APIRoute } from "astro";
-import { graphqlServer } from "../../../lib/graphql";
+import { graphqlServer } from "../../../lib/graphql"
 import { QUERY_EXPORTAR } from "../../../lib/queries/admin.ts";
-
 export const GET: APIRoute = async ({ params, url, cookies }) => {
   const tipo = (params.tipo ?? "").replace(/\.csv$/, "");
   const desde = url.searchParams.get("desde") || null;
