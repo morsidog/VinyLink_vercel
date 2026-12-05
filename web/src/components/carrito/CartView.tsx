@@ -40,7 +40,7 @@ export default function CartView() {
       <ul className="cart-list">
         {items.map((item) => (
           <li key={item.id} className="cart-item">
-            <img src={imagen(item.imagen, 128)} alt={item.nombre} width={64} height={64} loading="lazy" />
+            <img src={imagen(item.imagen, { ancho: 128 })} alt={item.nombre} width={64} height={64} loading="lazy" />
             <div className="cart-item__info">
               <strong>{item.nombre}</strong>
               <span className="muted">${item.precio.toFixed(2)} c/u</span>
